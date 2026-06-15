@@ -1,0 +1,32 @@
+.fluid_container{
+  display: flex;
+}
+*{
+  
+}
+.container{
+  width:100%;
+}
+.post{
+  display: flex;
+  margin:20px;
+}
+.postflex{
+  display: flex;
+}
+.badge{
+  margin-left:10px;
+}
+.reactions{
+  margin-top:15px;
+  size:small;
+}
+.post_input{
+  margin-left:10%;
+  width:80%;
+  margin-top:10%;
+}
+.spinner{
+  margin-top:200px;
+  margin-bottom:200px;
+}

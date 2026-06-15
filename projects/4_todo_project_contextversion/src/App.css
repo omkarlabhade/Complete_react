@@ -1,0 +1,21 @@
+h2{
+    font-weight: 500;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    text-shadow :0.1em;
+    color: rgb(150, 91, 44);
+    margin-top:10px;
+    margin-bottom:15px;
+}
+.Todo-css{
+    text-align: left;
+    padding-top:10px;
+}
+.Todo-container{
+    background-color: rgb(48, 177, 177);
+    width:600px;
+    border-radius:20px;
+    padding-bottom:10px;
+}
+.btn-ex{
+    width:80px;
+}
