@@ -3,22 +3,29 @@ import Post from "./Post"
 import { Postcontext } from "../store/post-list-context"
 import { Welcomemsg } from "./welcome"
 import { Loadingspinner } from "./Spinner"
+import { useLoaderData } from "react-router-dom"
 
-const Postlist=()=>{
- const {postlist,fecthing}= useContext(Postcontext)
+export const Postlist = () => {
+  const postlist = useLoaderData();
 
-return <>
-{fecthing === true && <Loadingspinner/>}
-{!fecthing && postlist.length === 0  && <Welcomemsg/>}
-<div class="container text-center">
-  <div class="row row-cols-4">
-    <div class="col">
-        {postlist.map((post)=>{
-    return <Post key={post.id} post={post}></Post>
-    })}
-    </div>
-  </div>
-</div>
-</>
-}
-export default Postlist
+  return (
+    <>
+      {postlist.length === 0 && <Welcomemsg />}
+
+      <div className="container text-center">
+          {postlist.map((post) => (
+            <div className="col" key={post.id}>
+              <Post post={post} />
+            </div>
+          ))}
+      </div>
+    </>
+  );
+};
+
+export const postloader = async () => {
+  const response = await fetch("https://dummyjson.com/posts");
+  const data = await response.json();
+
+  return data.posts;
+};

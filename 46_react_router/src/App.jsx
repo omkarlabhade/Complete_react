@@ -3,11 +3,12 @@ import './App.css'
 import Header from './components/Header'
 import Sidebar from './components/Sidebar'
 import Footer from './components/Footer'
-import Postlist from './components/Postlist'
+import {Postlist} from './components/Postlist'
 import 'bootstrap/dist/css/bootstrap.css'
 import PostInput from './components/PostInput'
 import { useState} from 'react'
 import { Postcontextprovider } from './store/post-list-store'
+import { Outlet } from 'react-router-dom'
 
 function App() {
 
@@ -20,7 +21,7 @@ function App() {
       <Sidebar selectedTab={selectedTab} setselectedTab={setselectedTab} ></Sidebar>
       <div className="container">
       <Header></Header>
-      {selectedTab === "home"?( <Postlist></Postlist>):(<PostInput></PostInput>)}
+      <Outlet/>
       <Footer></Footer>
       </div>
     </div>
